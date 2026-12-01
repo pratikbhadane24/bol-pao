@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+.playwright-mcp/
+playwright-report/
+test-results/
+.superpowers/
+.DS_Store

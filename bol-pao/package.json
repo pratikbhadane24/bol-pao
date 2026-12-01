@@ -1,0 +1,43 @@
+{
+  "name": "bol-pao",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "e2e": "playwright test",
+    "db:test": "docker rm -f bolpao-testdb >/dev/null 2>&1; docker run -d --name bolpao-testdb -e POSTGRES_USER=bolpao -e POSTGRES_PASSWORD=bolpao -e POSTGRES_DB=bolpao -p 54329:5432 -v \"$PWD/db:/docker-entrypoint-initdb.d:ro\" postgres:17-alpine"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "postgres": "^4.1.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}

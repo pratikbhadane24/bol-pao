@@ -1,0 +1,44 @@
+# Start everything with: docker compose up --build
+# Then open http://localhost:3000
+# No .env is needed to start. To turn on voice, put SARVAM_API_KEY=... in a .env file next to this one.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bolpao
+      POSTGRES_PASSWORD: bolpao
+      POSTGRES_DB: bolpao
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Schema + two demo families, applied automatically on the first start.
+      - ./bol-pao/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1: the first-run init server listens only on the socket, so this stays
+      # unhealthy until the schema and seed are loaded and Postgres accepts network connections.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bolpao -d bolpao"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  app:
+    build: ./bol-pao
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://bolpao:bolpao@db:5432/bolpao
+      RECORDINGS_DIR: /data/recordings
+      # Demo has no login; this opts in to serving the API in production mode on your machine.
+      ALLOW_UNAUTHENTICATED_DEMO: "true"
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      # Public servers only: rate limits and protected demo families. Off on your machine.
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-}
+    volumes:
+      - recordings:/data/recordings
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  recordings:
